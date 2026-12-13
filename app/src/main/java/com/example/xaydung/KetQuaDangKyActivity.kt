@@ -13,8 +13,12 @@ class KetQuaDangKyActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ket_qua_dang_ky)
 
+        applyTopInsetPadding(findViewById(R.id.headerToolbar))
+
+        val studentName = UserSession.getStudentName(this)
+        val studentId = UserSession.getStudentId(this)
         findViewById<TextView>(R.id.tvResultDesc)?.text =
-            "Hệ thống đã ghi nhận danh sách môn học đăng ký của sinh viên ${UserSession.getStudentName(this)}."
+            "Hệ thống đã ghi nhận danh sách môn học đăng ký của sinh viên $studentName ($studentId)."
 
         val backClick = View.OnClickListener { finish() }
         findViewById<View>(R.id.btnBackContainer)?.setOnClickListener(backClick)
