@@ -3,6 +3,7 @@ package com.example.xaydung
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 
@@ -18,7 +19,10 @@ class DangKyTinChiActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnBackContainer)?.setOnClickListener(backClick)
         findViewById<View>(R.id.btnBack)?.setOnClickListener(backClick)
 
-        findViewById<MaterialButton>(R.id.btnConfirmRegistration)?.setOnClickListener {
+        val btnConfirm = findViewById<MaterialButton>(R.id.btnConfirmRegistration)
+        btnConfirm?.setOnClickListener {
+            val studentName = UserSession.getStudentName(this)
+            Toast.makeText(this, "Đã gửi đăng ký tín chỉ cho sinh viên $studentName!", Toast.LENGTH_SHORT).show()
             val intent = Intent(this, KetQuaDangKyActivity::class.java)
             startActivity(intent)
             finish()
