@@ -3,6 +3,7 @@ package com.example.xaydung
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class TinNhanActivity : AppCompatActivity() {
@@ -11,11 +12,15 @@ class TinNhanActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tin_nhan)
 
+        applyTopInsetPadding(findViewById(R.id.headerToolbar))
+
         val backClick = View.OnClickListener { finish() }
         findViewById<View>(R.id.btnBackContainer)?.setOnClickListener(backClick)
         findViewById<View>(R.id.btnBack)?.setOnClickListener(backClick)
 
         val openChat = View.OnClickListener {
+            val studentName = UserSession.getStudentName(this)
+            Toast.makeText(this, "Đang kết nối hội thoại cho $studentName", Toast.LENGTH_SHORT).show()
             startActivity(Intent(this, NhanTinActivity::class.java))
         }
         findViewById<View>(R.id.cardTeacher1)?.setOnClickListener(openChat)
