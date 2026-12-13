@@ -34,7 +34,8 @@ class DoiMatKhauActivity : AppCompatActivity() {
             } else if (newPass != confirmPass) {
                 Toast.makeText(this, "Mật khẩu mới không trùng khớp", Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(this, "Đổi mật khẩu thành công!", Toast.LENGTH_SHORT).show()
+                val studentName = UserSession.getStudentName(this)
+                Toast.makeText(this, "Đổi mật khẩu thành công cho sinh viên $studentName!", Toast.LENGTH_SHORT).show()
                 finish()
             }
         }
