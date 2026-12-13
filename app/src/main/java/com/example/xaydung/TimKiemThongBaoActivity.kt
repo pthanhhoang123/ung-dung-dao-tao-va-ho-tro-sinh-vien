@@ -3,6 +3,9 @@ package com.example.xaydung
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class TimKiemThongBaoActivity : AppCompatActivity() {
@@ -12,6 +15,14 @@ class TimKiemThongBaoActivity : AppCompatActivity() {
         setContentView(R.layout.activity_tim_kiem_thong_bao)
 
         applyTopInsetPadding(findViewById<View>(R.id.btnBackContainer))
+
+        val etSearch = findViewById<EditText>(R.id.etSearch)
+        val btnClear = findViewById<ImageView>(R.id.btnClearSearch)
+
+        btnClear?.setOnClickListener {
+            etSearch?.setText("")
+            Toast.makeText(this, "Đã xóa từ khóa tìm kiếm", Toast.LENGTH_SHORT).show()
+        }
 
         val backClick = View.OnClickListener { finish() }
         findViewById<View>(R.id.btnBackContainer)?.setOnClickListener(backClick)
