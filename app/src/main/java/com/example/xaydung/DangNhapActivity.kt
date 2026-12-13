@@ -29,7 +29,7 @@ class DangNhapActivity : AppCompatActivity() {
         }
 
         tvForgotPassword.setOnClickListener {
-            Toast.makeText(this, "Chức năng khôi phục mật khẩu đang phát triển", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, QuenMatKhauActivity::class.java))
         }
     }
 }

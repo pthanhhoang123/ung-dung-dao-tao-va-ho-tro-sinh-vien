@@ -1,5 +1,6 @@
 package com.example.xaydung
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -27,8 +28,10 @@ class QuenMatKhauActivity : AppCompatActivity() {
             if (input.isEmpty()) {
                 Toast.makeText(this, "Vui lòng nhập mã số sinh viên hoặc Email", Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(this, "Đã gửi mã xác thực OTP đến $input", Toast.LENGTH_LONG).show()
-                finish()
+                Toast.makeText(this, "Đã gửi mã xác thực OTP!", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, XacNhatOtpActivity::class.java)
+                intent.putExtra("USER_INPUT", input)
+                startActivity(intent)
             }
         }
     }
