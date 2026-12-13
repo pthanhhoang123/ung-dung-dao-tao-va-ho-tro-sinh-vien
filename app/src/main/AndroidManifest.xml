@@ -60,6 +60,18 @@
         <activity
             android:name=".ThongTinGiangVienActivity"
             android:exported="false" />
+        <activity
+            android:name=".KetQuaHocTapActivity"
+            android:exported="false" />
+        <activity
+            android:name=".LichThiActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DoiMatKhauActivity"
+            android:exported="false" />
+        <activity
+            android:name=".QuenMatKhauActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

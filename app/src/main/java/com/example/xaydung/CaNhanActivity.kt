@@ -13,12 +13,26 @@ class CaNhanActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ca_nhan)
 
+        applyTopInsetPadding(findViewById(R.id.headerToolbar))
+
         findViewById<TextView>(R.id.tvProfileName)?.text = UserSession.getStudentName(this)
         findViewById<TextView>(R.id.tvProfileStudentId)?.text = UserSession.getStudentId(this)
 
         val backClick = View.OnClickListener { finish() }
         findViewById<View>(R.id.btnBackContainer)?.setOnClickListener(backClick)
         findViewById<View>(R.id.btnBack)?.setOnClickListener(backClick)
+
+        findViewById<View>(R.id.cardGradesResult)?.setOnClickListener {
+            startActivity(Intent(this, KetQuaHocTapActivity::class.java))
+        }
+
+        findViewById<View>(R.id.cardExamSchedule)?.setOnClickListener {
+            startActivity(Intent(this, LichThiActivity::class.java))
+        }
+
+        findViewById<View>(R.id.cardChangePassword)?.setOnClickListener {
+            startActivity(Intent(this, DoiMatKhauActivity::class.java))
+        }
 
         findViewById<MaterialButton>(R.id.btnLogout)?.setOnClickListener {
             val intent = Intent(this, DangNhapActivity::class.java)
