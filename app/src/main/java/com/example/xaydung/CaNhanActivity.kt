@@ -17,6 +17,7 @@ class CaNhanActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvProfileName)?.text = UserSession.getStudentName(this)
         findViewById<TextView>(R.id.tvProfileStudentId)?.text = UserSession.getStudentId(this)
+        findViewById<TextView>(R.id.tvProfileEmail)?.text = UserSession.getStudentEmail(this)
 
         val backClick = View.OnClickListener { finish() }
         findViewById<View>(R.id.btnBackContainer)?.setOnClickListener(backClick)
