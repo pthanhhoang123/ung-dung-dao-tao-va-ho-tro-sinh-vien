@@ -38,6 +38,14 @@ object UserSession {
         }
     }
 
+    fun saveLogin(context: Context, studentId: String, name: String, token: String) {
+        saveUser(context, studentId)
+        getPrefs(context).edit().apply {
+            putString("token", token)
+            apply()
+        }
+    }
+
     fun getStudentId(context: Context): String {
         return getPrefs(context).getString(KEY_STUDENT_ID, "23115141122117") ?: "23115141122117"
     }
