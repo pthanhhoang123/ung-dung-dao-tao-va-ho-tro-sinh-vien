@@ -11,11 +11,9 @@ class TinChiActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tin_chi)
 
-        applyTopInsetPadding(findViewById(R.id.headerToolbar))
-
-        val backClick = View.OnClickListener { finish() }
-        findViewById<View>(R.id.btnBackContainer)?.setOnClickListener(backClick)
-        findViewById<View>(R.id.btnBack)?.setOnClickListener(backClick)
+        findViewById<View>(R.id.btnBack)?.setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
 
         findViewById<View>(R.id.cardRegisterCredit)?.setOnClickListener {
             startActivity(Intent(this, DangKyTinChiActivity::class.java))
@@ -24,13 +22,20 @@ class TinChiActivity : AppCompatActivity() {
         findViewById<View>(R.id.cardTuitionStatus)?.setOnClickListener {
             startActivity(Intent(this, TinhTrangHocPhiActivity::class.java))
         }
-
+        findViewById<View>(R.id.btnDanhMuc).setOnClickListener {
+            startActivity(Intent(this, LopHocPhanActivity::class.java))
+        }
+        findViewById<View>(R.id.btnDaDangKy).setOnClickListener {
+            startActivity(Intent(this, DaDangKyActivity::class.java))
+        }
         setupBottomNavigation()
     }
 
     private fun setupBottomNavigation() {
         findViewById<View>(R.id.navHome)?.setOnClickListener {
-            startActivity(Intent(this, TrangChuActivity::class.java))
+            val intent = Intent(this, TrangChuActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            startActivity(intent)
             finish()
         }
 
