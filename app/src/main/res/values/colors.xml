@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Figma Theme Colors -->
+    <color name="figma_blue">#1D4ED8</color>
+    <color name="figma_blue_dark">#1E40AF</color>
+    <color name="figma_blue_light">#EEF2FF</color>
+    <color name="figma_blue_badge">#E0E7FF</color>
+    <color name="figma_bg">#F8FAFC</color>
+    <color name="figma_text_primary">#1F2937</color>
+    <color name="figma_text_secondary">#6B7280</color>
+    <color name="figma_card_border">#E5E7EB</color>
+
+    <color name="green_badge_bg">#DCFCE7</color>
+    <color name="green_badge_text">#15803D</color>
+    <color name="red_logout">#DC2626</color>
+</resources>
