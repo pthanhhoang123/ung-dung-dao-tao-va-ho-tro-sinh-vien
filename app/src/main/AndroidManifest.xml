@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -60,24 +62,10 @@
         <activity
             android:name=".ThongTinGiangVienActivity"
             android:exported="false" />
-        <activity
-            android:name=".KetQuaHocTapActivity"
-            android:exported="false" />
-        <activity
-            android:name=".LichThiActivity"
-            android:exported="false" />
-        <activity
-            android:name=".DoiMatKhauActivity"
-            android:exported="false" />
-        <activity
-            android:name=".QuenMatKhauActivity"
-            android:exported="false" />
-        <activity
-            android:name=".XacNhatOtpActivity"
-            android:exported="false" />
-        <activity
-            android:name=".DatLaiMatKhauActivity"
-            android:exported="false" />
+        <activity android:name=".LopHocPhanActivity" android:exported="false" />
+        <activity android:name=".XacNhanDangKyActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".DaDangKyActivity" android:exported="false" />
     </application>
 
 </manifest>

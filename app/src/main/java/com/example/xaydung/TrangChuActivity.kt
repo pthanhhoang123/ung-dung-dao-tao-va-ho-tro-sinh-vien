@@ -16,19 +16,8 @@ class TrangChuActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvUserName)?.text = UserSession.getStudentName(this)
 
-        val openProfile = View.OnClickListener {
+        findViewById<ImageView>(R.id.imgAvatar).setOnClickListener {
             startActivity(Intent(this, CaNhanActivity::class.java))
-        }
-
-        findViewById<View>(R.id.headerProfile)?.setOnClickListener(openProfile)
-        findViewById<ImageView>(R.id.imgAvatar)?.setOnClickListener(openProfile)
-
-        findViewById<View>(R.id.chipLichThi)?.setOnClickListener {
-            startActivity(Intent(this, LichThiActivity::class.java))
-        }
-
-        findViewById<View>(R.id.chipKetQuaHocTap)?.setOnClickListener {
-            startActivity(Intent(this, KetQuaHocTapActivity::class.java))
         }
 
         findViewById<MaterialCardView>(R.id.cardNotification1).setOnClickListener {

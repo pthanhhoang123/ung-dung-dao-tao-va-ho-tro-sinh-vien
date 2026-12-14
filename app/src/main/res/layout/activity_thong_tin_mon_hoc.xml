@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/figma_bg">
 
     <!-- Header Toolbar -->
@@ -10,37 +11,27 @@
         android:id="@+id/headerToolbar"
         android:layout_width="match_parent"
         android:layout_height="56dp"
+        android:paddingHorizontal="16dp"
         android:background="@color/white"
         android:elevation="2dp">
 
-        <FrameLayout
-            android:id="@+id/btnBackContainer"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_alignParentStart="true"
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:layout_centerVertical="true"
+            android:padding="10dp"
             android:clickable="true"
             android:focusable="true"
-            android:elevation="10dp"
-            android:background="?attr/selectableItemBackgroundBorderless">
-
-            <ImageView
-                android:id="@+id/btnBack"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="center"
-                android:clickable="false"
-                android:focusable="false"
-                android:src="@android:drawable/ic_menu_revert"
-                android:contentDescription="Back"
-                app:tint="@color/figma_text_primary" />
-        </FrameLayout>
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            android:contentDescription="Back"
+            app:tint="@color/figma_text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:clickable="false"
             android:text="Thông tin môn học"
             android:textColor="@color/figma_text_primary"
             android:textSize="18sp"
@@ -78,6 +69,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:id="@+id/tvTenMon"
                         android:text="Lập trình điện thoại di động"
                         android:textColor="@color/white"
                         android:textSize="20sp"
@@ -91,6 +83,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:id="@+id/tvMaLop"
                             android:text="311025"
                             android:textColor="#E0E7FF"
                             android:textSize="14sp" />
@@ -99,6 +92,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
+                            android:id="@+id/tvTinChi"
                             android:text="3 Tín chỉ"
                             android:textColor="@color/white"
                             android:textSize="14sp"
@@ -152,6 +146,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
+                            android:id="@+id/tvGiangVien"
                             android:text="ThS. Đỗ Phú Huy"
                             android:textColor="@color/figma_text_primary"
                             android:textSize="15sp"
@@ -202,6 +197,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
+                            android:id="@+id/tvLichHoc"
                             android:text="Thứ Năm ( Tiết 1-2 )"
                             android:textColor="@color/figma_text_primary"
                             android:textSize="15sp"
@@ -211,6 +207,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
+                            android:id="@+id/tvPhong"
                             android:text="Phòng A.305"
                             android:textColor="@color/figma_text_secondary"
                             android:textSize="13sp" />
@@ -260,6 +257,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
+                            android:id="@+id/tvNhom"
                             android:text="Hệ thống quản lý đào tạo"
                             android:textColor="@color/figma_text_primary"
                             android:textSize="15sp"
@@ -314,6 +312,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:id="@+id/tvTaiLieu"
                                 android:text="De_cuong_chi_tiet_LTDTDD.pdf"
                                 android:textColor="@color/figma_text_primary"
                                 android:textSize="14sp"
@@ -322,6 +321,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:id="@+id/tvLoaiFile"
                                 android:text="PDF"
                                 android:textColor="@color/figma_text_secondary"
                                 android:textSize="12sp" />

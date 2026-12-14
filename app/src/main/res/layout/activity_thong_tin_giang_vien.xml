@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/figma_bg">
 
     <!-- Header Toolbar -->
@@ -10,37 +11,27 @@
         android:id="@+id/headerToolbar"
         android:layout_width="match_parent"
         android:layout_height="56dp"
+        android:paddingHorizontal="16dp"
         android:background="@color/white"
         android:elevation="2dp">
 
-        <FrameLayout
-            android:id="@+id/btnBackContainer"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_alignParentStart="true"
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:layout_centerVertical="true"
+            android:padding="10dp"
             android:clickable="true"
             android:focusable="true"
-            android:elevation="10dp"
-            android:background="?attr/selectableItemBackgroundBorderless">
-
-            <ImageView
-                android:id="@+id/btnBack"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="center"
-                android:clickable="false"
-                android:focusable="false"
-                android:contentDescription="Back"
-                android:src="@android:drawable/ic_menu_revert"
-                app:tint="@color/figma_text_primary" />
-        </FrameLayout>
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            android:contentDescription="Back"
+            app:tint="@color/figma_text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:clickable="false"
             android:text="Thông tin Giảng viên"
             android:textColor="@color/figma_text_primary"
             android:textSize="18sp"
@@ -82,6 +73,7 @@
                         android:layout_height="64dp"
                         android:background="@drawable/bg_logo_badge"
                         android:gravity="center"
+                        android:id="@+id/tvAvatar"
                         android:text="PH"
                         android:textColor="@color/figma_blue"
                         android:textSize="22sp"
@@ -91,6 +83,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
+                        android:id="@+id/tvTenGV"
                         android:text="ThS. Đỗ Phú Huy"
                         android:textColor="@color/figma_text_primary"
                         android:textSize="20sp"
@@ -100,6 +93,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:id="@+id/tvKhoaHeader"
                         android:text="Khoa Công nghệ số"
                         android:textColor="@color/figma_blue"
                         android:textSize="13sp" />
@@ -163,6 +157,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
+                                android:id="@+id/tvHoTen"
                                 android:text="Đỗ Phú Huy"
                                 android:textColor="@color/figma_text_primary"
                                 android:textSize="14sp"
@@ -207,6 +202,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
+                                android:id="@+id/tvSoDienThoai"
                                 android:text="0905.xxx.xxx"
                                 android:textColor="@color/figma_text_primary"
                                 android:textSize="14sp"
@@ -251,6 +247,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
+                                android:id="@+id/tvKhoa"
                                 android:text="Khoa Công nghệ số"
                                 android:textColor="@color/figma_text_primary"
                                 android:textSize="14sp"
