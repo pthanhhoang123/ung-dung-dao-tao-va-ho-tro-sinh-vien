@@ -13,11 +13,14 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 
+/**
+ * DangNhapActivity - Màn hình đăng nhập hệ thống đào tạo
+ * Author: Phan Thanh Hoang (pthanhhoang123)
+ */
 class DangNhapActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Đã đăng nhập thì bỏ qua màn hình này
         val phien = getSharedPreferences("user_session", MODE_PRIVATE)
         if (phien.contains("token")) {
             startActivity(Intent(this, TrangChuActivity::class.java))
@@ -38,7 +41,7 @@ class DangNhapActivity : AppCompatActivity() {
             if (studentId.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "Vui lòng nhập đầy đủ mã số sinh viên và mật khẩu", Toast.LENGTH_SHORT).show()
             } else {
-                btnLogin.isEnabled = false // tránh bấm nhiều lần
+                btnLogin.isEnabled = false
                 lifecycleScope.launch {
                     try {
                         val res = ApiClient.auth.login(LoginRequest(studentId, password))
@@ -61,7 +64,7 @@ class DangNhapActivity : AppCompatActivity() {
         }
 
         tvForgotPassword.setOnClickListener {
-            Toast.makeText(this, "Chức năng khôi phục mật khẩu đang phát triển", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, QuenMatKhauActivity::class.java))
         }
     }
 }
